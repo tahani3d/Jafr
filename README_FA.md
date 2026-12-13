@@ -18,3 +18,8 @@
 - خروجی محاسبات در جدول قابل مشاهده و با دکمه «کپی نتیجه» قابل کپی است.
 - برای نمایش بهتر حروف فارسی از `arabic-reshaper` و `python-bidi` استفاده شده است.
 - ورودی‌های فاقد حروف پشتیبانی‌شده نادیده گرفته می‌شوند. حروف گ، چ، پ و ژ به معادل‌های تعریف‌شده در برنامه تبدیل می‌شوند.
+
+
+## Android compatibility
+
+Minimum Android API is set to 24 (Android 7.0) to avoid the known pwritev declaration/API-level issue while compiling Python remote debugging support.

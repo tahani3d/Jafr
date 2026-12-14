@@ -1,30 +1,63 @@
 name: Build Jafr APK
+
 on:
   workflow_dispatch:
   push:
     branches: [ "main" ]
+
 jobs:
   build:
     runs-on: ubuntu-22.04
+    timeout-minutes: 180
+
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - uses: actions/setup-python@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
-      - name: Install dependencies
+          python-version: '3.10.14'
+          cache: 'pip'
+
+      - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
+          sudo apt-get install -y \
+            build-essential git zip unzip autoconf libtool pkg-config \
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 \
+            cmake libffi-dev libssl-dev
+
+      - name: Install pinned build tools
+        run: |
           python -m pip install --upgrade pip
-          pip install buildozer==1.5.0 cython==0.29.36
+          python -m pip install buildozer==1.5.0 Cython==0.29.36
+
+      # Buildozer downloads and selects the NDK version declared in buildozer.spec.
+      # Remove runner-provided NDK variables to prevent an external NDK override.
+      - name: Prepare Android build environment
+        run: |
+          echo "ANDROID_NDK=" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=" >> "$GITHUB_ENV"
+
       - name: Build debug APK
-        run: buildozer android debug
+        env:
+          BUILDOZER_WARN_ON_ROOT: "0"
+        run: |
+          buildozer -v android debug
+
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Jafr-debug-apk
           path: bin/*.apk
+          if-no-files-found: error
+          retention-days: 14

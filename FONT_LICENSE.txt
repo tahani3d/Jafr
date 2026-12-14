@@ -1,0 +1,4 @@
+Amiri font
+Copyright (c) 2010-2022, Khaled Hosny (khaledhosny@gmail.com)
+Licensed under the SIL Open Font License, Version 1.1.
+The font is bundled from the system Amiri font package.

@@ -14,12 +14,19 @@ from kivy.uix.scrollview import ScrollView
 from kivy.uix.textinput import TextInput
 from kivy.utils import get_color_from_hex
 
-FONT_PATH = os.path.join(os.path.dirname(__file__), "fonts", "Amiri-Regular.ttf")
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+FONT_PATH = os.path.join(APP_DIR, "Amiri-Regular.ttf")
+
+if not os.path.isfile(FONT_PATH):
+    FONT_PATH = os.path.join(APP_DIR, "fonts", "Amiri-Regular.ttf")
+
 if os.path.isfile(FONT_PATH):
     LabelBase.register(name="JafrArabic", fn_regular=FONT_PATH)
     APP_FONT = "JafrArabic"
+    print("JAFR_FONT_OK: " + FONT_PATH)
 else:
     APP_FONT = "Roboto"
+    print("JAFR_FONT_MISSING: " + FONT_PATH)
 
 
 # Original calculation dictionaries and order from final_4_Fit_Win.py.

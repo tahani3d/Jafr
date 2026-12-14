@@ -23,23 +23,18 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-           python-version: '3.10.14'
+          python-version: '3.10.14'
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            build-essential git zip unzip autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 \
-            cmake libffi-dev libssl-dev
+          sudo apt-get install -y build-essential git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
 
       - name: Install pinned build tools
         run: |
           python -m pip install --upgrade pip
           python -m pip install buildozer==1.5.0 Cython==0.29.36
 
-      # Buildozer downloads and selects the NDK version declared in buildozer.spec.
-      # Remove runner-provided NDK variables to prevent an external NDK override.
       - name: Prepare Android build environment
         run: |
           echo "ANDROID_NDK=" >> "$GITHUB_ENV"
@@ -56,7 +51,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Jafr-debug-apk
+          name: Jafr-live-table-apk
           path: bin/*.apk
           if-no-files-found: error
           retention-days: 14
